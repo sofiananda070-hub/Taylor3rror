@@ -1,0 +1,61 @@
+:root{--p:#b026ff;--m:#ff3df2;--bg:#05000a;--tx:#e9c9ff;--dim:#8a6aa6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;color:var(--tx);
+  font-family:ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;touch-action:none}
+#app{position:fixed;inset:0;display:flex;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+#app::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#0000 0 2px,#00000026 2px 3px)}
+#c{flex:1;min-width:0;height:100%;display:block;touch-action:none}
+
+#term{width:36%;min-width:230px;max-width:340px;display:flex;flex-direction:column;gap:6px;padding:8px;
+  border-left:1px solid var(--p);background:linear-gradient(180deg,#0f001c,#07000f);
+  box-shadow:inset 8px 0 24px #b026ff22}
+.hd{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--m);
+  border-bottom:1px solid #3a1050;padding-bottom:5px}
+.hd button{background:none;border:1px solid #5a1a80;color:var(--tx);border-radius:4px;font-size:14px;padding:1px 8px}
+#vars{display:flex;flex-direction:column;gap:4px}
+.row{display:flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid #3a1050;border-radius:4px;font-size:12px}
+.row b{width:58px;font-weight:600;color:var(--dim)}
+.row .v{margin-left:auto;font-weight:700}
+.row .v.on{color:#7cf}.row .v.off{color:#ff3df2}
+.row i{font-style:normal;font-size:9px;padding:1px 4px;border-radius:3px}
+.row i.h{background:#ff3df2;color:#14001f}.row i.f{background:#7ff;color:#001418}
+.row.sel{border-color:var(--m);background:#2a0a3d;box-shadow:0 0 10px #ff3df244}
+.m{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--dim)}
+.m label{width:42px}
+.bar{flex:1;height:8px;background:#1a0626;border-radius:4px;overflow:hidden}
+.bar>div{height:100%;width:0;transition:width .1s linear}
+#cmds{display:flex;gap:6px}
+#cmds button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0;font:700 11px inherit;font-family:inherit;
+  color:var(--tx);background:#2a0a3d;border:1px solid var(--p);border-radius:5px}
+#cmds button small{font-size:9px;color:#7cf;font-weight:400}
+#cmds button:active{background:var(--p)}
+#cmds button.dis{opacity:.35}
+#log{flex:1;min-height:0;overflow:hidden;font-size:10px;line-height:1.35;color:var(--dim);display:flex;flex-direction:column;justify-content:flex-end}
+#log .good{color:#7cf}#log .warn{color:#ffd24a}#log .bad{color:#ff5c8a}
+
+#ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#05000ae8;z-index:5;
+  touch-action:manipulation}
+#ov.on{display:flex}
+.card{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:560px;padding:16px}
+.card h1{margin:0;font-size:30px;letter-spacing:2px;color:#f2d4ff}
+.card h2{margin:0;font-size:13px;letter-spacing:5px;color:var(--m);font-weight:400}
+.card p{margin:0;font-size:12px;line-height:1.5;color:var(--dim);max-width:380px}
+.card h1.bad{color:#ff5c8a}
+.card button{font:700 14px inherit;font-family:inherit;padding:10px 26px;color:#14001f;background:var(--m);border:0;border-radius:4px;
+  box-shadow:0 0 18px #ff3df266}
+.card button.alt{background:#2a0a3d;color:var(--tx);border:1px solid var(--p);box-shadow:none}
+.card button.lock{opacity:.3}
+.btns{display:flex;flex-direction:column;gap:8px;width:100%}
+.title{flex-direction:row;max-width:760px;gap:18px;text-align:left;align-items:center}
+.title .art{height:78vh;max-height:340px;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--p);
+  box-shadow:0 0 30px #b026ff77}
+.title .txt{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.gl{animation:gl 2.6s infinite steps(1)}
+@keyframes gl{
+  0%,88%,100%{text-shadow:2px 0 #f0f,-2px 0 #0ff;transform:none}
+  90%{text-shadow:-7px 0 #f0f,7px 0 #0ff;transform:translateX(5px) skewX(-10deg)}
+  94%{text-shadow:5px 0 #f0f,-5px 0 #0ff;transform:translateX(-6px)}
+}
+@media (prefers-reduced-motion:reduce){.gl{animation:none}}
